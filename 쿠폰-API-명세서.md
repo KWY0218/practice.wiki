@@ -5,17 +5,18 @@
 | POST | /coupon |
 ### 요청
 #### Body
-| 이름 | 타입 | 설명 |
-| --- | --- | --- |
-| couponName | String | 쿠폰의 이름 |
-| startDate | LocalDate | 쿠폰의 유효 기간 시작일 (형식: YYYY-MM-DD) |
-| endDate | LocalDate | 쿠폰의 유효 기간 종료일 (형식: YYYY-MM-DD) |
-| maxIssuePerUser | int | 1인당 발급 가능한 최대 쿠폰 수 |
-| totalIssue | int | 발행 가능한 쿠폰의 총 개수 |
-| discountType | String | 할인 유형 (PERCENTAGE 또는 AMOUNT) |
-| discountValue | double | 할인 값 (할인율 또는 할인 금액) |
-| maxDiscountAmount | double | (할인율인 경우) 최대 할인 금액 |
-| discountTargets | List<String> | 할인 대상 (ALL_PRODUCTS, BRAND, CATEGORIES) |
+| 이름 | 타입 | 설명 | not null |
+| --- | --- | --- | --- |
+| couponName | String | 쿠폰의 이름 | O |
+| startDate | LocalDate | 쿠폰의 유효 기간 시작일 (형식: YYYY-MM-DD) | O |
+| endDate | LocalDate | 쿠폰의 유효 기간 종료일 (형식: YYYY-MM-DD) | O |
+| maxIssuePerUser | int | 1인당 발급 가능한 최대 쿠폰 수 | O |
+| totalIssue | int | 발행 가능한 쿠폰의 총 개수 | O |
+| discountType | String | 할인 유형 (PERCENTAGE 또는 AMOUNT) | O |
+| discountValue | double | 할인 값 (할인율 또는 할인 금액) | O |
+| maxDiscountAmount | double | (할인율인 경우) 최대 할인 금액 | X |
+| couponType | String | 쿠폰 타입 (PRODUCT, CATEGORY, BRAND, BASKET) | O |
+| targets | List | 할인 대상 (상품 id 또는 카테고리 id 또는 브랜드 id) 리스트 | X |
 ##### 예시
 ```
 {
@@ -26,14 +27,21 @@
     "totalIssue": 1000,
     "discountType": "PERCENTAGE",
     "discountValue": 10,
-    "maxDiscountAmount": 50,
-    "discountTargets": [
-        ""
-    ]
+    "maxDiscountAmount": 10000,
+    "couponType": "PRODUCT",
+    "targets" : [1,2,3,4]
 }
 ```
-### 응답
-#### Body
+### 응답 (성공)
+#### 헤더
+| 이름 | 값 |
+| --- | --- |
+| location | 1 |
+#### 예시
+```
+HTTP/1.1 201 Created
+Location: 1
+```
 
 ## 쿠폰 발급 API
 
