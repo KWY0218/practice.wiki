@@ -10,7 +10,7 @@
 | couponName | String | 쿠폰의 이름 | O |
 | startDate | LocalDate | 쿠폰의 유효 기간 시작일 (형식: YYYY-MM-DD) | O |
 | endDate | LocalDate | 쿠폰의 유효 기간 종료일 (형식: YYYY-MM-DD) | O |
-| maxIssuePerUser | int | 1인당 발급 가능한 최대 쿠폰 수 | O |
+| maxIssuePerUserCnt| int | 1인당 발급 가능한 최대 쿠폰 수 | O |
 | totalIssue | int | 발행 가능한 쿠폰의 총 개수 | O |
 | discountType | String | 할인 유형 (PERCENTAGE 또는 AMOUNT) | O |
 | discountValue | double | 할인 값 (할인율 또는 할인 금액) | O |
@@ -23,7 +23,7 @@
     "couponName": "Summer Sale",
     "startDate": "2024-08-01",
     "endDate": "2024-08-31",
-    "maxIssuePerUser": 1,
+    "maxIssuePerUserCnt": 1,
     "totalIssue": 1000,
     "discountType": "PERCENTAGE",
     "discountValue": 10,
