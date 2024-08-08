@@ -44,7 +44,25 @@ Location: 1
 ```
 
 ## 쿠폰 발급 API
-
+### 기본 정보
+| 메서드 | URL | 
+| --- | --- |
+| POST | /coupon/{couponId} |
+### 요청
+#### 헤더
+| 이름 | 값 |
+| --- | --- |
+| Authorization | Basic |
+### 응답 (성공)
+#### 헤더
+| 이름 | 값 |
+| --- | --- |
+| location | 1 |
+#### 예시
+```
+HTTP/1.1 201 Created
+Location: 1
+```
 ## 쿠폰 사용 API
 
 ## 모든 쿠폰 조회 API
